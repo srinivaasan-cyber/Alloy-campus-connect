@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App-wide polish (mobile-first) */
+:root {
+  color-scheme: dark;
+}
+
+/* Better tap targets on mobile */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
