@@ -12,7 +12,9 @@ export const events: Event[] = [
       "A 2-hour build sprint with random teams. Bring a laptop and a spicy idea. End with 60-second demos and tiny prizes.",
     bannerEmoji: "🚀",
     accent: "cyan",
-    tags: ["Hack", "Teams", "Beginner-friendly"]
+    tags: ["Hack", "Teams", "Beginner-friendly"],
+    urgency: "Starting soon",
+    spotsLeft: 12
   },
   {
     id: "e2",
@@ -25,7 +27,9 @@ export const events: Event[] = [
       "Poetry, music, stand-up, storytelling. Sign-ups on the spot. Come perform or just hype your friends.",
     bannerEmoji: "🎤",
     accent: "pink",
-    tags: ["Performance", "Music", "Comedy"]
+    tags: ["Performance", "Music", "Comedy"],
+    urgency: "Limited spots",
+    spotsLeft: 8
   },
   {
     id: "e3",
@@ -38,7 +42,8 @@ export const events: Event[] = [
       "Bring 2 items, swap for 2. Clothes, books, accessories. Bonus points for outfits with a backstory.",
     bannerEmoji: "🧺",
     accent: "amber",
-    tags: ["Swap", "Sustainable", "Campus"]
+    tags: ["Swap", "Sustainable", "Campus"],
+    urgency: "Today"
   },
   {
     id: "e4",

@@ -15,6 +15,9 @@ export type Society = {
   accent: "pink" | "cyan" | "violet" | "lime" | "amber";
   highlights: string[];
   points: number;
+  weeklyJoins: number;
+  growth7dPct: number;
+  labels: Array<"Trending" | "Fastest growing" | "Top this week">;
 };
 
 export type Event = {
@@ -28,6 +31,8 @@ export type Event = {
   bannerEmoji: string;
   accent: Society["accent"];
   tags: string[];
+  urgency?: "Starting soon" | "Limited spots" | "Today";
+  spotsLeft?: number;
 };
 
 export type FeedPost = {
@@ -78,5 +83,13 @@ export type UserProfile = {
   avatarEmoji: string;
   joinedSocietyIds: string[];
   badges: string[];
+  campusRank: number;
+  activityLevel: "Low" | "Medium" | "High";
+  nextBadges: Array<{
+    label: string;
+    progress: number;
+    goal: number;
+    hint: string;
+  }>;
 };
 

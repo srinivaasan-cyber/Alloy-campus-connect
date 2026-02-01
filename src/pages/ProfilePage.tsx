@@ -4,6 +4,7 @@ import { Card } from "../components/ui/Card";
 import { Chip } from "../components/ui/Chip";
 import { Button } from "../components/ui/Button";
 import { mockUser, societies } from "../data";
+import { ProgressBar } from "../components/ui/ProgressBar";
 
 export default function ProfilePage() {
   const joined = societies.filter((s) => mockUser.joinedSocietyIds.includes(s.id));
@@ -24,10 +25,46 @@ export default function ProfilePage() {
           </div>
         </div>
 
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
+            <div className="text-xs font-semibold text-zinc-300">Campus Rank</div>
+            <div className="mt-1 text-2xl font-extrabold text-zinc-50">#{mockUser.campusRank}</div>
+            <div className="mt-1 text-xs text-zinc-400">This week</div>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
+            <div className="text-xs font-semibold text-zinc-300">Activity Level</div>
+            <div className="mt-1 text-2xl font-extrabold text-zinc-50">{mockUser.activityLevel}</div>
+            <div className="mt-1 text-xs text-zinc-400">Keep it up</div>
+          </div>
+        </div>
+
         <div className="mt-4 flex flex-wrap gap-2">
           {mockUser.badges.map((b) => (
             <Chip key={b}>{b}</Chip>
           ))}
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-sm font-semibold text-zinc-50">Next badge unlocks</div>
+            <div className="text-xs font-semibold text-zinc-300">Progress</div>
+          </div>
+          <div className="mt-3 space-y-3">
+            {mockUser.nextBadges.map((b) => (
+              <div key={b.label} className="rounded-2xl border border-white/10 bg-zinc-950/40 p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="text-sm font-semibold text-zinc-50">{b.label}</div>
+                  <div className="text-xs font-semibold text-zinc-300">
+                    {b.progress}/{b.goal}
+                  </div>
+                </div>
+                <div className="mt-2">
+                  <ProgressBar value={b.progress} max={b.goal} />
+                </div>
+                <div className="mt-2 text-xs text-zinc-400">{b.hint}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-2">

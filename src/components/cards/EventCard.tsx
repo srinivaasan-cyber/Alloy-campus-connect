@@ -6,6 +6,19 @@ import { Card } from "../ui/Card";
 import { Chip } from "../ui/Chip";
 import { PlaceholderMedia } from "../ui/PlaceholderMedia";
 
+function urgencyStyle(urgency: NonNullable<Event["urgency"]>) {
+  switch (urgency) {
+    case "Starting soon":
+      return "border-rose-400/20 bg-rose-500/15 text-rose-100";
+    case "Limited spots":
+      return "border-amber-400/20 bg-amber-500/15 text-amber-100";
+    case "Today":
+      return "border-emerald-400/20 bg-emerald-500/15 text-emerald-100";
+    default:
+      return "border-white/10 bg-white/5 text-zinc-200";
+  }
+}
+
 export default function EventCard({
   event,
   society,
@@ -34,6 +47,16 @@ export default function EventCard({
             <Chip className={cn("ring-1", accentBg(event.accent), accentText(event.accent))}>
               {event.dateLabel}
             </Chip>
+            {event.urgency ? (
+              <Chip className={cn("border", urgencyStyle(event.urgency))}>
+                {event.urgency}
+              </Chip>
+            ) : null}
+            {typeof event.spotsLeft === "number" ? (
+              <Chip className="border border-white/10 bg-white/5 text-zinc-200">
+                {event.spotsLeft} spots left
+              </Chip>
+            ) : null}
             {event.tags.slice(0, 2).map((t) => (
               <Chip key={t}>{t}</Chip>
             ))}

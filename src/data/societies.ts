@@ -12,7 +12,10 @@ export const societies: Society[] = [
     coverEmoji: "🧠",
     accent: "cyan",
     highlights: ["Hack nights weekly", "Open-source squads", "Mentor hours"],
-    points: 1240
+    points: 1240,
+    weeklyJoins: 68,
+    growth7dPct: 14,
+    labels: ["Trending", "Top this week"]
   },
   {
     id: "s2",
@@ -25,7 +28,10 @@ export const societies: Society[] = [
     coverEmoji: "🎭",
     accent: "pink",
     highlights: ["Open-mic Fridays", "Annual fest production", "Workshop collabs"],
-    points: 980
+    points: 980,
+    weeklyJoins: 54,
+    growth7dPct: 18,
+    labels: ["Fastest growing", "Top this week"]
   },
   {
     id: "s3",
@@ -38,7 +44,10 @@ export const societies: Society[] = [
     coverEmoji: "🏃‍♀️",
     accent: "lime",
     highlights: ["5K Saturdays", "Strava challenges", "Recovery sessions"],
-    points: 860
+    points: 860,
+    weeklyJoins: 37,
+    growth7dPct: 9,
+    labels: ["Trending"]
   },
   {
     id: "s4",
@@ -51,7 +60,10 @@ export const societies: Society[] = [
     coverEmoji: "🌿",
     accent: "amber",
     highlights: ["Monthly clean-ups", "Thrift swaps", "Green talks"],
-    points: 790
+    points: 790,
+    weeklyJoins: 29,
+    growth7dPct: 11,
+    labels: ["Top this week"]
   },
   {
     id: "s5",
@@ -64,7 +76,10 @@ export const societies: Society[] = [
     coverEmoji: "📊",
     accent: "violet",
     highlights: ["Case study nights", "Mock interviews", "Team matching"],
-    points: 720
+    points: 720,
+    weeklyJoins: 22,
+    growth7dPct: 8,
+    labels: ["Fastest growing"]
   }
 ];
 
