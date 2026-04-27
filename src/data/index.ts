@@ -6,4 +6,6 @@ export * from "./collaborations";
 export * from "./notifications";
 export * from "./marketplace";
 export * from "./user";
+export * from "./sponsorships";
+export * from "./campaigns";
 

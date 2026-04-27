@@ -4,12 +4,15 @@ import { Card } from "../components/ui/Card";
 import { Chip } from "../components/ui/Chip";
 import { PlaceholderMedia } from "../components/ui/PlaceholderMedia";
 import { Input } from "../components/ui/Input";
-import { events, societies } from "../data";
+import { useEvents } from "../hooks/useEvents";
+import { useSocieties } from "../hooks/useSocieties";
 import { cn } from "../utils/cn";
 import { accentBg, accentText } from "../utils/accent";
 
 export default function EventsPage() {
   const [query, setQuery] = useState("");
+  const { events, loading, error } = useEvents();
+  const { societies } = useSocieties();
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -39,16 +42,16 @@ export default function EventsPage() {
       />
 
       {featured ? (
-        <Card className="overflow-hidden">
+        <Card className="relative overflow-hidden before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-gradient-to-b before:from-orange-500 before:to-red-500 before:content-['']">
           <div className="p-4">
             <div className="flex items-center justify-between gap-3">
-              <div className="text-sm font-semibold text-zinc-50">Next up</div>
+              <div className="text-sm font-semibold text-gray-900">Next up</div>
               {featured.event.urgency ? (
-                <span className="rounded-full border border-rose-400/20 bg-rose-500/15 px-2.5 py-1 text-xs font-extrabold text-rose-100">
+                <span className="rounded-full bg-gradient-to-r from-orange-600 to-red-500 px-2.5 py-1 text-xs font-extrabold text-white shadow-sm">
                   {featured.event.urgency}
                 </span>
               ) : (
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-zinc-200">
+                <span className="rounded-full border border-gray-200 bg-white px-2.5 py-1 text-xs font-semibold text-gray-600 shadow-sm">
                   Don’t miss
                 </span>
               )}
@@ -62,10 +65,10 @@ export default function EventsPage() {
                 label={featured.event.dateLabel}
               />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-base font-extrabold text-zinc-50">
+                <div className="truncate text-base font-extrabold text-gray-900">
                   {featured.event.title}
                 </div>
-                <div className="mt-1 truncate text-sm text-zinc-300">
+                <div className="mt-1 truncate text-sm text-gray-600">
                   {featured.society.name} • {featured.event.timeLabel}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -73,7 +76,7 @@ export default function EventsPage() {
                     {featured.event.location}
                   </Chip>
                   {typeof featured.event.spotsLeft === "number" ? (
-                    <Chip className="border border-amber-400/20 bg-amber-500/15 text-amber-100">
+                    <Chip className="bg-orange-600 text-white border border-orange-600">
                       {featured.event.spotsLeft} spots left
                     </Chip>
                   ) : null}
@@ -85,7 +88,27 @@ export default function EventsPage() {
       ) : null}
 
       <div className="space-y-3">
-        {rest.map(({ event, society }) => (
+        {loading
+          ? Array.from({ length: 3 }).map((_, idx) => (
+              <Card key={idx} className="animate-pulse p-4">
+                <div className="h-4 w-32 rounded bg-gray-200" />
+                <div className="mt-3 h-20 rounded bg-gray-200" />
+              </Card>
+            ))
+          : null}
+        {error && !loading ? (
+          <Card className="p-4">
+            <div className="text-sm font-semibold text-gray-900">Failed to load events</div>
+            <div className="mt-1 text-sm text-gray-600">{error}</div>
+          </Card>
+        ) : null}
+        {!loading && !error && !rows.length ? (
+          <Card className="p-4">
+            <div className="text-sm font-semibold text-gray-900">No events found</div>
+            <div className="mt-1 text-sm text-gray-600">Try another search term.</div>
+          </Card>
+        ) : null}
+        {!loading && !error && rest.map(({ event, society }) => (
           <EventCard key={event.id} event={event} society={society} />
         ))}
       </div>

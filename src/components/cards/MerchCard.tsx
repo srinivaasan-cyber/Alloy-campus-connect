@@ -21,10 +21,10 @@ export default function MerchCard({
         label={item.priceLabel}
       />
       <div className="mt-3">
-        <div className="truncate text-sm font-semibold text-zinc-50">{item.name}</div>
+        <div className="truncate text-sm font-semibold text-gray-900">{item.name}</div>
         <button
           onClick={() => navigate(`/society/${society.id}`)}
-          className="mt-1 text-xs font-semibold text-zinc-300 hover:underline"
+          className="mt-1 text-xs font-semibold text-gray-600 hover:underline"
         >
           {society.name}
         </button>

@@ -24,9 +24,9 @@ export default function CollegeSelectionPage() {
     <PhoneFrame>
       <div className="px-4 pt-8 pb-8">
         <div className="mx-auto max-w-sm">
-          <div className="text-xl font-extrabold text-zinc-50">Pick your college</div>
-          <div className="mt-1 text-sm text-zinc-400">
-            This just changes the demo vibe — no real verification.
+          <div className="text-xl font-extrabold text-gray-900">Pick your college</div>
+          <div className="mt-1 text-sm text-gray-600">
+            Email is already verified via the login link.
           </div>
 
           <div className="mt-4">
@@ -44,19 +44,19 @@ export default function CollegeSelectionPage() {
                 <Card
                   key={c.id}
                   onClick={() => setSelectedId(c.id)}
-                  className={cn("p-4", selected && "ring-2 ring-white/20")}
+                  className={cn("p-4", selected && "ring-2 ring-blue-200")}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-zinc-50">
+                      <div className="truncate text-sm font-semibold text-gray-900">
                         {c.name}
                       </div>
-                      <div className="truncate text-xs text-zinc-400">{c.city}</div>
+                      <div className="truncate text-xs text-gray-600">{c.city}</div>
                     </div>
                     <div
                       className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-sm font-extrabold",
-                        selected ? "bg-white text-zinc-950" : "bg-white/5 text-zinc-100",
+                        "flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-sm font-extrabold shadow-sm",
+                        selected ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-900",
                       )}
                     >
                       ✓
@@ -71,7 +71,14 @@ export default function CollegeSelectionPage() {
             <Button variant="secondary" onClick={() => navigate("/login")}>
               Back
             </Button>
-            <Button onClick={() => navigate("/verification")}>Continue</Button>
+            <Button
+              onClick={() => {
+                localStorage.setItem("campusConnectSelectedCollegeId", selectedId);
+                navigate("/profile-details");
+              }}
+            >
+              Continue
+            </Button>
           </div>
         </div>
       </div>

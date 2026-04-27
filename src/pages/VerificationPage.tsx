@@ -15,13 +15,13 @@ export default function VerificationPage() {
     <PhoneFrame>
       <div className="px-4 pt-10 pb-8">
         <div className="mx-auto max-w-sm">
-          <div className="text-xl font-extrabold text-zinc-50">Verification</div>
-          <div className="mt-1 text-sm text-zinc-400">
+          <div className="text-xl font-extrabold text-gray-900">Verification</div>
+          <div className="mt-1 text-sm text-gray-600">
             UI-only — enter any 4 digits.
           </div>
 
           <Card className="mt-6 p-4">
-            <div className="text-sm font-semibold text-zinc-50">Enter code</div>
+            <div className="text-sm font-semibold text-gray-900">Enter code</div>
             <div className="mt-3">
               <Input
                 value={code}
@@ -41,7 +41,7 @@ export default function VerificationPage() {
               </Button>
             </div>
 
-            <button className="mt-4 w-full text-center text-xs font-semibold text-zinc-300 hover:underline">
+            <button className="mt-4 w-full text-center text-xs font-semibold text-gray-600 hover:underline">
               Resend code (UI)
             </button>
           </Card>

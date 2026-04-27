@@ -12,7 +12,7 @@ const items = [
 export default function BottomNav() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[430px] px-4 pb-4">
-      <div className="rounded-2xl border border-white/10 bg-zinc-950/70 p-2 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur">
+      <div className="rounded-2xl border border-gray-200 bg-white/85 p-2 shadow-md backdrop-blur">
         <div className="grid grid-cols-5 gap-2">
           {items.map((it) => (
             <NavLink
@@ -21,7 +21,7 @@ export default function BottomNav() {
               className={({ isActive }) =>
                 cn(
                   "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold transition",
-                  isActive ? "bg-white text-zinc-950" : "text-zinc-200 hover:bg-white/5",
+                  isActive ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-50",
                 )
               }
             >

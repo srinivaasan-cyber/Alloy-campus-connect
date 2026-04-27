@@ -1,0 +1,73 @@
+import { Timestamp } from "firebase/firestore";
+import type { MarketingCampaign } from "../types";
+
+const ts = (iso: string) => Timestamp.fromDate(new Date(iso));
+
+export const campaigns: MarketingCampaign[] = [
+  {
+    id: "c1",
+    societyId: "s1",
+    eventId: "e1",
+    type: "featured_event",
+    title: "Featured: Ship Sprint (Build in 2 hours)",
+    content:
+      "Builders get a fast track: pitch your idea, form a squad, and ship a mini product with mentor feedback.",
+    targetInterests: ["Hackathons", "Design", "AI/ML"],
+    targetDepartments: ["Computer Science", "Information Technology"],
+    startDate: ts("2026-04-01T00:00:00.000Z"),
+    endDate: ts("2026-04-11T00:00:00.000Z"),
+    impressions: 18400,
+    clicks: 1260,
+    status: "active",
+    createdAt: ts("2026-03-20T00:00:00.000Z"),
+    coverImageUrl: "https://placehold.co/600x400?text=Featured+Ship+Sprint",
+  },
+  {
+    id: "c2",
+    societyId: "s2",
+    eventId: "e2",
+    type: "countdown",
+    title: "Open Mic Night: Volume 12 (Ends soon!)",
+    content: "Drop your talent in the lineup. Countdown to doors opening.",
+    targetInterests: ["Music", "Dance", "Performance", "Volunteering"],
+    targetDepartments: ["Arts", "Communication", "Computer Science"],
+    startDate: ts("2026-04-08T00:00:00.000Z"),
+    endDate: ts("2026-04-13T10:00:00.000Z"),
+    impressions: 9200,
+    clicks: 740,
+    status: "active",
+    createdAt: ts("2026-03-28T00:00:00.000Z"),
+    coverImageUrl: "https://placehold.co/600x400?text=Open+Mic+Countdown",
+  },
+  {
+    id: "c3",
+    societyId: "s4",
+    type: "highlight",
+    title: "Eco swaps are back",
+    content: "Bring two items, swap two. Bonus points for outfits with backstories.",
+    targetInterests: ["Sustainability", "Sports", "Community"],
+    targetDepartments: ["Any"],
+    startDate: ts("2026-04-10T00:00:00.000Z"),
+    endDate: ts("2026-04-18T00:00:00.000Z"),
+    impressions: 5400,
+    clicks: 220,
+    status: "active",
+    createdAt: ts("2026-03-25T00:00:00.000Z"),
+  },
+  {
+    id: "c4",
+    societyId: "s5",
+    type: "poll",
+    title: "What should we cover next?",
+    content: "Vote for the next case night theme.",
+    targetInterests: ["Presentation", "Startups", "Workshops"],
+    targetDepartments: ["Any"],
+    startDate: ts("2026-03-30T00:00:00.000Z"),
+    endDate: ts("2026-04-05T00:00:00.000Z"),
+    impressions: 3100,
+    clicks: 180,
+    status: "draft",
+    createdAt: ts("2026-03-29T00:00:00.000Z"),
+  },
+];
+

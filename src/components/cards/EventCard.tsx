@@ -9,13 +9,13 @@ import { PlaceholderMedia } from "../ui/PlaceholderMedia";
 function urgencyStyle(urgency: NonNullable<Event["urgency"]>) {
   switch (urgency) {
     case "Starting soon":
-      return "border-rose-400/20 bg-rose-500/15 text-rose-100";
+      return "bg-orange-600 text-white border border-orange-600";
     case "Limited spots":
-      return "border-amber-400/20 bg-amber-500/15 text-amber-100";
+      return "bg-orange-600 text-white border border-orange-600";
     case "Today":
-      return "border-emerald-400/20 bg-emerald-500/15 text-emerald-100";
+      return "bg-emerald-600 text-white border border-emerald-600";
     default:
-      return "border-white/10 bg-white/5 text-zinc-200";
+      return "border border-gray-200 bg-white text-gray-900";
   }
 }
 
@@ -37,10 +37,10 @@ export default function EventCard({
           label={event.dateLabel}
         />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-semibold text-zinc-50">
+          <div className="truncate text-sm font-semibold text-gray-900">
             {event.title}
           </div>
-          <div className="mt-0.5 truncate text-xs text-zinc-400">
+          <div className="mt-0.5 truncate text-xs text-gray-600">
             {society.name} • {event.timeLabel} • {event.location}
           </div>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -48,12 +48,12 @@ export default function EventCard({
               {event.dateLabel}
             </Chip>
             {event.urgency ? (
-              <Chip className={cn("border", urgencyStyle(event.urgency))}>
+              <Chip className={cn(urgencyStyle(event.urgency))}>
                 {event.urgency}
               </Chip>
             ) : null}
             {typeof event.spotsLeft === "number" ? (
-              <Chip className="border border-white/10 bg-white/5 text-zinc-200">
+              <Chip className="bg-orange-600 text-white border border-orange-600">
                 {event.spotsLeft} spots left
               </Chip>
             ) : null}

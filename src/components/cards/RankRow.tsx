@@ -9,24 +9,24 @@ export default function RankRow({ rank, society }: { rank: number; society: Soci
   return (
     <Card onClick={() => navigate(`/society/${society.id}`)} className="p-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/5 text-sm font-extrabold text-zinc-50">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gray-50 text-sm font-extrabold text-gray-900">
           #{rank}
         </div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/5 text-xl">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gray-50 text-xl">
           {society.coverEmoji}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <span className={cn("h-2 w-2 rounded-full", accentDot(society.accent))} />
-            <div className="truncate text-sm font-semibold text-zinc-50">
+            <div className="truncate text-sm font-semibold text-gray-900">
               {society.name}
             </div>
           </div>
-          <div className="truncate text-xs text-zinc-400">{society.tagline}</div>
+          <div className="truncate text-xs text-gray-600">{society.tagline}</div>
         </div>
         <div className="text-right">
-          <div className="text-sm font-bold text-zinc-50">{society.points}</div>
-          <div className="text-xs text-zinc-400">points</div>
+          <div className="text-sm font-bold text-gray-900">{society.points}</div>
+          <div className="text-xs text-gray-600">points</div>
         </div>
       </div>
     </Card>

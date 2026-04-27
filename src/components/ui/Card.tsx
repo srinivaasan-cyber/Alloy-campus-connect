@@ -16,7 +16,7 @@ export function Card({
       role={clickable ? "button" : undefined}
       tabIndex={clickable ? 0 : undefined}
       className={cn(
-        "rounded-2xl border border-white/10 bg-zinc-900/70 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.6)]",
+        "rounded-2xl border border-gray-200 bg-white shadow-sm",
         clickable && "cursor-pointer active:scale-[0.99] transition",
         className,
       )}
